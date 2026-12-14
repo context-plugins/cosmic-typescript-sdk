@@ -6,26 +6,7 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
 import { blocksResponseSchema, type BlocksResponse } from "../models/blocks-response.js";
-import {
-  bucketsBlocks401ErrorListBlocksInternalSchema,
-  type BucketsBlocks401ErrorListBlocks,
-} from "../models/buckets-blocks401-error-list-blocks.js";
-import {
-  bucketsBlocks402ErrorListBlocksInternalSchema,
-  type BucketsBlocks402ErrorListBlocks,
-} from "../models/buckets-blocks402-error-list-blocks.js";
-import {
-  bucketsBlocks404ErrorListBlocksInternalSchema,
-  type BucketsBlocks404ErrorListBlocks,
-} from "../models/buckets-blocks404-error-list-blocks.js";
-import {
-  bucketsBlocks429ErrorListBlocksInternalSchema,
-  type BucketsBlocks429ErrorListBlocks,
-} from "../models/buckets-blocks429-error-list-blocks.js";
-import {
-  bucketsBlocks500ErrorListBlocksInternalSchema,
-  type BucketsBlocks500ErrorListBlocks,
-} from "../models/buckets-blocks500-error-list-blocks.js";
+import { errorInternalSchema, type Error } from "../models/error.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -43,7 +24,7 @@ export class Blocks {
   }
 
   /**
-   * listBlocks
+   * List content Blocks
    *
    * @remarks
    * Retrieve the content Blocks configured on the Bucket. Returns an empty array when the Bucket
@@ -54,7 +35,7 @@ export class Blocks {
    * @throws {@link Blocks.ListBlocksError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -100,39 +81,19 @@ export namespace Blocks {
 
   export class ListBlocksError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsBlocks401ErrorListBlocks", BucketsBlocks401ErrorListBlocks>
-      | Declared<"bucketsBlocks402ErrorListBlocks", BucketsBlocks402ErrorListBlocks>
-      | Declared<"bucketsBlocks404ErrorListBlocks", BucketsBlocks404ErrorListBlocks>
-      | Declared<"bucketsBlocks429ErrorListBlocks", BucketsBlocks429ErrorListBlocks>
-      | Declared<"bucketsBlocks500ErrorListBlocks", BucketsBlocks500ErrorListBlocks>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<ListBlocksError> = [
-      {
-        on: 401,
-        kind: "bucketsBlocks401ErrorListBlocks",
-        decode: { kind: "json", schema: bucketsBlocks401ErrorListBlocksInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsBlocks402ErrorListBlocks",
-        decode: { kind: "json", schema: bucketsBlocks402ErrorListBlocksInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsBlocks404ErrorListBlocks",
-        decode: { kind: "json", schema: bucketsBlocks404ErrorListBlocksInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsBlocks429ErrorListBlocks",
-        decode: { kind: "json", schema: bucketsBlocks429ErrorListBlocksInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsBlocks500ErrorListBlocks",
-        decode: { kind: "json", schema: bucketsBlocks500ErrorListBlocksInternalSchema },
-      },
+      { on: 401, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 }

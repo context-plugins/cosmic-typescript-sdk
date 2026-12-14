@@ -1,8 +1,8 @@
-# Cosmicjs Com
+# Cosmic
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
 
-The Cosmicjs Com SDK for TypeScript provides typed access to the [Cosmicjs Com REST APIs](https://www.cosmicjs.com/docs/api) from Node.js and the browser.
+The Cosmic SDK for TypeScript provides typed access to the [Cosmic REST APIs](https://www.cosmicjs.com/docs/api) from Node.js and the browser.
 
 > [!TIP]
 > **Looking for a specific signature, request field, model, enum or error type?** This SDK ships a generated, machine-readable **[SDK map](sdk-map.md)** — a lookup index of the whole TypeScript surface. Consult it **before** grepping or scanning the source tree; it answers most contract questions directly and, where a source file is genuinely needed, names the exact one to open. Details under [SDK map](#sdk-map).
@@ -44,24 +44,24 @@ npm install <path-to-sdk>
 Create one client and reuse it. Configure its behaviour through [ClientOptions](src/client-options.ts).
 
 ```ts
-import { CosmicjsComClient } from "cosmicjs-com";
+import { CosmicClient } from "cosmic";
 
-const client = new CosmicjsComClient({
+const client = new CosmicClient({
   readKey: "YOUR_API_KEY",
   writeKey: "YOUR_BEARER_TOKEN",
 });
 ```
 
-Nothing in `ClientOptions` is required — `new CosmicjsComClient()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
+Nothing in `ClientOptions` is required — `new CosmicClient()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
 
 ### From CommonJS
 
 The package ships both dialects from a single entry, so `require` works with full types. In a TypeScript CommonJS file use the `import ... = require(...)` form — a plain destructuring `require` runs fine but gives you `any`.
 
 ```ts
-import sdk = require("cosmicjs-com");
+import sdk = require("cosmic");
 
-const client = new sdk.CosmicjsComClient({
+const client = new sdk.CosmicClient({
   readKey: "YOUR_API_KEY",
   writeKey: "YOUR_BEARER_TOKEN",
 });

@@ -1,7 +1,8 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 
-export type BucketsObjectsRevisions401Error = {
+/** The error shape returned by every non-2xx response. */
+export type ErrorError = {
   /** The HTTP status code, repeated in the body. */
   status: number;
   /** A human-readable explanation that tries to name the specific problem. */
@@ -22,7 +23,7 @@ export type BucketsObjectsRevisions401Error = {
   additionalProperties?: Record<string, JsonValue>;
 };
 
-const bucketsObjectsRevisions401ErrorProperties: s.Shape<BucketsObjectsRevisions401Error> = {
+const errorErrorProperties: s.Shape<ErrorError> = {
   status: s.int(),
   message: s.string(),
   documentation: s.optional(s.string()),
@@ -30,18 +31,16 @@ const bucketsObjectsRevisions401ErrorProperties: s.Shape<BucketsObjectsRevisions
   details: s.optional(s.array(s.record(s.string(), s.unknown()))),
 };
 
-export const bucketsObjectsRevisions401ErrorInternalSchema: Schema<BucketsObjectsRevisions401Error> =
-  s.object<BucketsObjectsRevisions401Error>(bucketsObjectsRevisions401ErrorProperties, {
-    additionalProperties: s.json(),
-  });
+export const errorErrorInternalSchema: Schema<ErrorError> = s.object<ErrorError>(errorErrorProperties, {
+  additionalProperties: s.json(),
+});
 
-export const bucketsObjectsRevisions401ErrorSchema: Schema<BucketsObjectsRevisions401Error> = s.lazySchema(
-  () =>
-    s.object<BucketsObjectsRevisions401Error>(
-      {
-        ...bucketsObjectsRevisions401ErrorProperties,
-        documentation: s.optional(s.string().check(s.url())),
-      },
-      { additionalProperties: s.json() },
-    ),
+export const errorErrorSchema: Schema<ErrorError> = s.lazySchema(() =>
+  s.object<ErrorError>(
+    {
+      ...errorErrorProperties,
+      documentation: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
 );

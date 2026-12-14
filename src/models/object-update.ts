@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { JsonValue, Schema } from "../core/validation/schema.js";
+import type { Schema } from "../core/validation/schema.js";
 import { statusSchema, type Status } from "./status.js";
 import {
   publishAtObjectUpdateSchema,
@@ -39,31 +39,26 @@ export type ObjectUpdate = {
   thumbnail?: string;
   locale?: string;
   /** UNIX millisecond timestamp. Send `null` to clear. */
-  publishAt?: PublishAtObjectUpdate;
+  publishAt?: PublishAtObjectUpdate | null;
   /** UNIX millisecond timestamp. Send `null` to clear. */
-  unpublishAt?: UnpublishAtObjectUpdate;
+  unpublishAt?: UnpublishAtObjectUpdate | null;
   triggerWebhook?: boolean;
-  /** Properties the service sent or accepts beyond those declared. */
-  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const objectUpdateSchema: Schema<ObjectUpdate> = s.object<ObjectUpdate>(
-  {
-    title: s.optional(s.string()),
-    slug: s.optional(s.string()),
-    status: s.optional(s.lazy(() => statusSchema)),
-    content: s.optional(s.string()),
-    metadata: s.optional(s.record(s.string(), s.unknown())),
-    thumbnail: s.optional(s.string()),
-    locale: s.optional(s.string()),
-    publishAt: s.optional(s.lazy(() => publishAtObjectUpdateSchema)),
-    unpublishAt: s.optional(s.lazy(() => unpublishAtObjectUpdateSchema)),
-    triggerWebhook: s.optional(s.boolean()),
-    _keysMap: {
-      publishAt: "publish_at",
-      unpublishAt: "unpublish_at",
-      triggerWebhook: "trigger_webhook",
-    },
+export const objectUpdateSchema: Schema<ObjectUpdate> = s.object<ObjectUpdate>({
+  title: s.optional(s.string()),
+  slug: s.optional(s.string()),
+  status: s.optional(s.lazy(() => statusSchema)),
+  content: s.optional(s.string()),
+  metadata: s.optional(s.record(s.string(), s.unknown())),
+  thumbnail: s.optional(s.string()),
+  locale: s.optional(s.string()),
+  publishAt: s.optionalNullable(s.lazy(() => publishAtObjectUpdateSchema)),
+  unpublishAt: s.optionalNullable(s.lazy(() => unpublishAtObjectUpdateSchema)),
+  triggerWebhook: s.optional(s.boolean()),
+  _keysMap: {
+    publishAt: "publish_at",
+    unpublishAt: "unpublish_at",
+    triggerWebhook: "trigger_webhook",
   },
-  { additionalProperties: s.json() },
-);
+});

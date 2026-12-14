@@ -12,8 +12,8 @@ export function buildAuthSchemes(options: ClientOptions): AuthSchemes {
   return {
     readKey: apiKeyQueryAuth("readKey", {
       name: "read_key",
-      secret: options.readKey ?? environmentVariable("COSMICJS_COM_READ_KEY"),
+      secret: options.readKey ?? environmentVariable("COSMIC_READ_KEY"),
     }),
-    writeKey: bearerAuth("writeKey", options.writeKey ?? environmentVariable("COSMICJS_COM_WRITE_KEY")),
+    writeKey: bearerAuth("writeKey", options.writeKey ?? environmentVariable("COSMIC_WRITE_KEY")),
   };
 }

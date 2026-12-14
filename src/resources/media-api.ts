@@ -7,39 +7,12 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import { bucketsMediaRequestSchema, type BucketsMediaRequest } from "../models/buckets-media-request.js";
-import { bucketsMediaResponseSchema, type BucketsMediaResponse } from "../models/buckets-media-response.js";
-import {
-  bucketsMedia400ErrorModelInternalSchema,
-  type BucketsMedia400ErrorModel,
-} from "../models/buckets-media400-error-model.js";
-import {
-  bucketsMedia401ErrorModelInternalSchema,
-  type BucketsMedia401ErrorModel,
-} from "../models/buckets-media401-error-model.js";
-import {
-  bucketsMedia402ErrorModelInternalSchema,
-  type BucketsMedia402ErrorModel,
-} from "../models/buckets-media402-error-model.js";
-import {
-  bucketsMedia404ErrorModelInternalSchema,
-  type BucketsMedia404ErrorModel,
-} from "../models/buckets-media404-error-model.js";
-import {
-  bucketsMedia413ErrorListMediaInternalSchema,
-  type BucketsMedia413ErrorListMedia,
-} from "../models/buckets-media413-error-list-media.js";
-import {
-  bucketsMedia429ErrorModelInternalSchema,
-  type BucketsMedia429ErrorModel,
-} from "../models/buckets-media429-error-model.js";
-import {
-  bucketsMedia500ErrorModelInternalSchema,
-  type BucketsMedia500ErrorModel,
-} from "../models/buckets-media500-error-model.js";
+import { errorInternalSchema, type Error } from "../models/error.js";
 import { mediaListResponseInternalSchema, type MediaListResponse } from "../models/media-list-response.js";
 import { mediaResponseInternalSchema, type MediaResponse } from "../models/media-response.js";
-import { sortListMediaSchema, type SortListMedia } from "../models/sort-list-media.js";
+import { mediaUpdateSchema, type MediaUpdate } from "../models/media-update.js";
+import { messageResponseSchema, type MessageResponse } from "../models/message-response.js";
+import { sortSchema, type Sort } from "../models/sort.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -58,7 +31,7 @@ export class MediaApi {
   }
 
   /**
-   * deleteMedia
+   * Delete a media item
    *
    * @remarks
    * Delete a media item from the Bucket. The file is removed from storage and the CDN caches are
@@ -71,14 +44,14 @@ export class MediaApi {
    * @throws {@link MediaApi.DeleteMediaError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
   deleteMedia(
     request: MediaApi.DeleteMediaRequest,
     options?: RequestOptions,
-  ): ApiPromise<BucketsMediaResponse, MediaApi.DeleteMediaError> {
+  ): ApiPromise<MessageResponse, MediaApi.DeleteMediaError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -95,7 +68,7 @@ export class MediaApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: bucketsMediaResponseSchema },
+        success: { kind: "json", schema: messageResponseSchema },
         errorFactory: MediaApi.DeleteMediaError,
       },
       options,
@@ -103,7 +76,7 @@ export class MediaApi {
   }
 
   /**
-   * getMedia
+   * Get a media item by id
    *
    * @remarks
    * Retrieve a single media item by its id. To fetch by file name instead, query the media list
@@ -114,7 +87,7 @@ export class MediaApi {
    * @throws {@link MediaApi.GetMediaError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -149,7 +122,7 @@ export class MediaApi {
   }
 
   /**
-   * listMedia
+   * List and query media
    *
    * @remarks
    * Query media in the Bucket. This is also how you fetch a single media item by name: pass
@@ -164,7 +137,7 @@ export class MediaApi {
    * @throws {@link MediaApi.ListMediaError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -182,7 +155,7 @@ export class MediaApi {
           { name: "read_key", value: request.readKey, schema: s.optional(s.string()) },
           { name: "query", value: request.query, schema: s.optional(s.string()) },
           { name: "props", value: request.props, schema: s.optional(s.string()) },
-          { name: "sort", value: request.sort, schema: s.optional(s.lazy(() => sortListMediaSchema)) },
+          { name: "sort", value: request.sort, schema: s.optional(s.lazy(() => sortSchema)) },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 1000) },
           { name: "skip", value: request.skip, schema: s.defaulted(s.int(), 0) },
           { name: "useCache", value: request.useCache, schema: s.defaulted(s.boolean(), true) },
@@ -200,7 +173,7 @@ export class MediaApi {
   }
 
   /**
-   * updateMedia
+   * Update media metadata
    *
    * @remarks
    * Update the folder, alt text, or user metadata on a media item. The underlying file is not
@@ -212,7 +185,7 @@ export class MediaApi {
    * @throws {@link MediaApi.UpdateMediaError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -231,7 +204,7 @@ export class MediaApi {
         ],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: bucketsMediaRequestSchema },
+        body: { kind: "json", value: request.body, schema: mediaUpdateSchema },
       },
       {
         success: { kind: "json", schema: mediaResponseInternalSchema },
@@ -254,39 +227,19 @@ export namespace MediaApi {
 
   export class DeleteMediaError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsMedia401ErrorModel", BucketsMedia401ErrorModel>
-      | Declared<"bucketsMedia402ErrorModel", BucketsMedia402ErrorModel>
-      | Declared<"bucketsMedia404ErrorModel", BucketsMedia404ErrorModel>
-      | Declared<"bucketsMedia429ErrorModel", BucketsMedia429ErrorModel>
-      | Declared<"bucketsMedia500ErrorModel", BucketsMedia500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteMediaError> = [
-      {
-        on: 401,
-        kind: "bucketsMedia401ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsMedia402ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsMedia404ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsMedia429ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsMedia500ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia500ErrorModelInternalSchema },
-      },
+      { on: 401, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -320,45 +273,21 @@ export namespace MediaApi {
 
   export class GetMediaError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsMedia400ErrorModel", BucketsMedia400ErrorModel>
-      | Declared<"bucketsMedia401ErrorModel", BucketsMedia401ErrorModel>
-      | Declared<"bucketsMedia402ErrorModel", BucketsMedia402ErrorModel>
-      | Declared<"bucketsMedia404ErrorModel", BucketsMedia404ErrorModel>
-      | Declared<"bucketsMedia429ErrorModel", BucketsMedia429ErrorModel>
-      | Declared<"bucketsMedia500ErrorModel", BucketsMedia500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetMediaError> = [
-      {
-        on: 400,
-        kind: "bucketsMedia400ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia400ErrorModelInternalSchema },
-      },
-      {
-        on: 401,
-        kind: "bucketsMedia401ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsMedia402ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsMedia404ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsMedia429ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsMedia500ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia500ErrorModelInternalSchema },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -381,7 +310,7 @@ export namespace MediaApi {
      */
     props?: string;
     /** Sort order. Prefix with `-` for descending. */
-    sort?: SortListMedia;
+    sort?: Sort;
     /** Maximum number of results to return. @default 1000 */
     limit?: number;
     /**
@@ -412,7 +341,7 @@ export namespace MediaApi {
       readKey: s.optional(s.string()),
       query: s.optional(s.string()),
       props: s.optional(s.string()),
-      sort: s.optional(s.lazy(() => sortListMediaSchema)),
+      sort: s.optional(s.lazy(() => sortSchema)),
       limit: s.defaulted(s.int().check(s.gte(1)), 1000),
       skip: s.defaulted(s.int().check(s.gte(0)), 0),
       useCache: s.defaulted(s.boolean(), true),
@@ -422,51 +351,23 @@ export namespace MediaApi {
 
   export class ListMediaError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsMedia400ErrorModel", BucketsMedia400ErrorModel>
-      | Declared<"bucketsMedia401ErrorModel", BucketsMedia401ErrorModel>
-      | Declared<"bucketsMedia402ErrorModel", BucketsMedia402ErrorModel>
-      | Declared<"bucketsMedia404ErrorModel", BucketsMedia404ErrorModel>
-      | Declared<"bucketsMedia413ErrorListMedia", BucketsMedia413ErrorListMedia>
-      | Declared<"bucketsMedia429ErrorModel", BucketsMedia429ErrorModel>
-      | Declared<"bucketsMedia500ErrorModel", BucketsMedia500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
+      | Declared<"error7", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<ListMediaError> = [
-      {
-        on: 400,
-        kind: "bucketsMedia400ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia400ErrorModelInternalSchema },
-      },
-      {
-        on: 401,
-        kind: "bucketsMedia401ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsMedia402ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsMedia404ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia404ErrorModelInternalSchema },
-      },
-      {
-        on: 413,
-        kind: "bucketsMedia413ErrorListMedia",
-        decode: { kind: "json", schema: bucketsMedia413ErrorListMediaInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsMedia429ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsMedia500ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia500ErrorModelInternalSchema },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 413, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error7", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -475,50 +376,26 @@ export namespace MediaApi {
     slug: string;
     /** The media id. */
     mediaId: string;
-    body: BucketsMediaRequest;
+    body: MediaUpdate;
   };
 
   export class UpdateMediaError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsMedia400ErrorModel", BucketsMedia400ErrorModel>
-      | Declared<"bucketsMedia401ErrorModel", BucketsMedia401ErrorModel>
-      | Declared<"bucketsMedia402ErrorModel", BucketsMedia402ErrorModel>
-      | Declared<"bucketsMedia404ErrorModel", BucketsMedia404ErrorModel>
-      | Declared<"bucketsMedia429ErrorModel", BucketsMedia429ErrorModel>
-      | Declared<"bucketsMedia500ErrorModel", BucketsMedia500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateMediaError> = [
-      {
-        on: 400,
-        kind: "bucketsMedia400ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia400ErrorModelInternalSchema },
-      },
-      {
-        on: 401,
-        kind: "bucketsMedia401ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsMedia402ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsMedia404ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsMedia429ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsMedia500ErrorModel",
-        decode: { kind: "json", schema: bucketsMedia500ErrorModelInternalSchema },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 }

@@ -1,13 +1,14 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { methodSchema, type Method } from "./method.js";
-import { objectVariantUsqyhxSchema, type ObjectVariantUsqyhx } from "./object-variant-usqyhx.js";
-import { status3Schema, type Status3 } from "./status3.js";
+import { objectModelSchema, type ObjectModel } from "./object-model.js";
+import { statusOperationSchema, type StatusOperation } from "./status-operation.js";
 
 export type Operation = {
   method?: Method;
-  status?: Status3;
-  object?: ObjectVariantUsqyhx;
+  status?: StatusOperation;
+  /** A single piece of content. Which properties are present depends on `props`. */
+  object?: ObjectModel;
   /** Present on deletes and on failures. */
   message?: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -17,8 +18,8 @@ export type Operation = {
 export const operationSchema: Schema<Operation> = s.object<Operation>(
   {
     method: s.optional(s.lazy(() => methodSchema)),
-    status: s.optional(s.lazy(() => status3Schema)),
-    object: s.optional(s.lazy(() => objectVariantUsqyhxSchema)),
+    status: s.optional(s.lazy(() => statusOperationSchema)),
+    object: s.optional(s.lazy(() => objectModelSchema)),
     message: s.optional(s.string()),
   },
   { additionalProperties: s.json() },

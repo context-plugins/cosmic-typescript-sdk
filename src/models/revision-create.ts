@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { statusSchema, type Status } from "./status.js";
+import type { Schema } from "../core/validation/schema.js";
+import { Status, statusSchema } from "./status.js";
 import { publishAtSchema, type PublishAt } from "./unions/publish-at.js";
 import { unpublishAtSchema, type UnpublishAt } from "./unions/unpublish-at.js";
 
@@ -8,6 +8,7 @@ import { unpublishAtSchema, type UnpublishAt } from "./unions/unpublish-at.js";
 export type RevisionCreate = {
   title?: string;
   slug?: string;
+  /** @default Status.Draft */
   status?: Status;
   /**
    * @deprecated
@@ -37,27 +38,22 @@ export type RevisionCreate = {
   /** UNIX millisecond timestamp. */
   unpublishAt?: UnpublishAt;
   triggerWebhook?: boolean;
-  /** Properties the service sent or accepts beyond those declared. */
-  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const revisionCreateSchema: Schema<RevisionCreate> = s.object<RevisionCreate>(
-  {
-    title: s.optional(s.string()),
-    slug: s.optional(s.string()),
-    status: s.optional(s.lazy(() => statusSchema)),
-    content: s.optional(s.string()),
-    metadata: s.optional(s.record(s.string(), s.unknown())),
-    thumbnail: s.optional(s.string()),
-    locale: s.optional(s.string()),
-    publishAt: s.optional(s.lazy(() => publishAtSchema)),
-    unpublishAt: s.optional(s.lazy(() => unpublishAtSchema)),
-    triggerWebhook: s.optional(s.boolean()),
-    _keysMap: {
-      publishAt: "publish_at",
-      unpublishAt: "unpublish_at",
-      triggerWebhook: "trigger_webhook",
-    },
+export const revisionCreateSchema: Schema<RevisionCreate> = s.object<RevisionCreate>({
+  title: s.optional(s.string()),
+  slug: s.optional(s.string()),
+  status: s.defaulted(statusSchema, Status.Draft),
+  content: s.optional(s.string()),
+  metadata: s.optional(s.record(s.string(), s.unknown())),
+  thumbnail: s.optional(s.string()),
+  locale: s.optional(s.string()),
+  publishAt: s.optional(s.lazy(() => publishAtSchema)),
+  unpublishAt: s.optional(s.lazy(() => unpublishAtSchema)),
+  triggerWebhook: s.optional(s.boolean()),
+  _keysMap: {
+    publishAt: "publish_at",
+    unpublishAt: "unpublish_at",
+    triggerWebhook: "trigger_webhook",
   },
-  { additionalProperties: s.json() },
-);
+});

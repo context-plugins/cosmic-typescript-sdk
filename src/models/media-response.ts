@@ -1,19 +1,16 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  mediaMediaResponseInternalSchema,
-  mediaMediaResponseSchema,
-  type MediaMediaResponse,
-} from "./media-media-response.js";
+import { mediaInternalSchema, mediaSchema, type Media } from "./media.js";
 
 export type MediaResponse = {
-  media: MediaMediaResponse;
+  /** An image, file, or document in the Bucket. */
+  media: Media;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const mediaResponseProperties: s.Shape<MediaResponse> = {
-  media: mediaMediaResponseInternalSchema,
+  media: mediaInternalSchema,
 };
 
 export const mediaResponseInternalSchema: Schema<MediaResponse> = s.object<MediaResponse>(
@@ -25,7 +22,7 @@ export const mediaResponseSchema: Schema<MediaResponse> = s.lazySchema(() =>
   s.object<MediaResponse>(
     {
       ...mediaResponseProperties,
-      media: mediaMediaResponseSchema,
+      media: mediaSchema,
     },
     { additionalProperties: s.json() },
   ),

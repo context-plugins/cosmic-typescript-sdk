@@ -7,64 +7,14 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import {
-  bucketsObjectsRevisionsRequestSchema,
-  type BucketsObjectsRevisionsRequest,
-} from "../models/buckets-objects-revisions-request.js";
-import {
-  bucketsObjectsRevisionsRevisionId400ErrorGetObjectRevisionInternalSchema,
-  type BucketsObjectsRevisionsRevisionId400ErrorGetObjectRevision,
-} from "../models/buckets-objects-revisions-revision-id400-error-get-object-revision.js";
-import {
-  bucketsObjectsRevisionsRevisionId401ErrorGetObjectRevisionInternalSchema,
-  type BucketsObjectsRevisionsRevisionId401ErrorGetObjectRevision,
-} from "../models/buckets-objects-revisions-revision-id401-error-get-object-revision.js";
-import {
-  bucketsObjectsRevisionsRevisionId402ErrorGetObjectRevisionInternalSchema,
-  type BucketsObjectsRevisionsRevisionId402ErrorGetObjectRevision,
-} from "../models/buckets-objects-revisions-revision-id402-error-get-object-revision.js";
-import {
-  bucketsObjectsRevisionsRevisionId404ErrorGetObjectRevisionInternalSchema,
-  type BucketsObjectsRevisionsRevisionId404ErrorGetObjectRevision,
-} from "../models/buckets-objects-revisions-revision-id404-error-get-object-revision.js";
-import {
-  bucketsObjectsRevisionsRevisionId429ErrorGetObjectRevisionInternalSchema,
-  type BucketsObjectsRevisionsRevisionId429ErrorGetObjectRevision,
-} from "../models/buckets-objects-revisions-revision-id429-error-get-object-revision.js";
-import {
-  bucketsObjectsRevisionsRevisionId500ErrorGetObjectRevisionInternalSchema,
-  type BucketsObjectsRevisionsRevisionId500ErrorGetObjectRevision,
-} from "../models/buckets-objects-revisions-revision-id500-error-get-object-revision.js";
-import {
-  bucketsObjectsRevisions400ErrorModelInternalSchema,
-  type BucketsObjectsRevisions400ErrorModel,
-} from "../models/buckets-objects-revisions400-error-model.js";
-import {
-  bucketsObjectsRevisions401ErrorModelInternalSchema,
-  type BucketsObjectsRevisions401ErrorModel,
-} from "../models/buckets-objects-revisions401-error-model.js";
-import {
-  bucketsObjectsRevisions402ErrorModelInternalSchema,
-  type BucketsObjectsRevisions402ErrorModel,
-} from "../models/buckets-objects-revisions402-error-model.js";
-import {
-  bucketsObjectsRevisions404ErrorModelInternalSchema,
-  type BucketsObjectsRevisions404ErrorModel,
-} from "../models/buckets-objects-revisions404-error-model.js";
-import {
-  bucketsObjectsRevisions429ErrorModelInternalSchema,
-  type BucketsObjectsRevisions429ErrorModel,
-} from "../models/buckets-objects-revisions429-error-model.js";
-import {
-  bucketsObjectsRevisions500ErrorModelInternalSchema,
-  type BucketsObjectsRevisions500ErrorModel,
-} from "../models/buckets-objects-revisions500-error-model.js";
+import { errorInternalSchema, type Error } from "../models/error.js";
+import { revisionCreateSchema, type RevisionCreate } from "../models/revision-create.js";
 import { revisionListResponseSchema, type RevisionListResponse } from "../models/revision-list-response.js";
 import { revisionResponseSchema, type RevisionResponse } from "../models/revision-response.js";
 import {
-  sort1ListObjectRevisionsSchema,
-  type Sort1ListObjectRevisions,
-} from "../models/sort1-list-object-revisions.js";
+  SortCosmicRestApiV3ObjectRevisionsApi,
+  sortCosmicRestApiV3ObjectRevisionsApiSchema,
+} from "../models/sort-cosmic-rest-api-v3-object-revisions-api.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -83,7 +33,7 @@ export class ObjectRevisions {
   }
 
   /**
-   * createObjectRevision
+   * Add a revision to an Object
    *
    * @remarks
    * Create a new revision of an Object without publishing it. The revision is created with status
@@ -95,7 +45,7 @@ export class ObjectRevisions {
    * @throws {@link ObjectRevisions.CreateObjectRevisionError} when the API answers with an error
    * status — narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -114,7 +64,7 @@ export class ObjectRevisions {
         ],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: bucketsObjectsRevisionsRequestSchema },
+        body: { kind: "json", value: request.body, schema: revisionCreateSchema },
       },
       {
         success: { kind: "json", schema: revisionResponseSchema },
@@ -125,7 +75,7 @@ export class ObjectRevisions {
   }
 
   /**
-   * getObjectRevision
+   * Get a single revision
    *
    * @remarks
    * Retrieve one revision of an Object by its id, including the `metadata` values as they were at
@@ -136,7 +86,7 @@ export class ObjectRevisions {
    * @throws {@link ObjectRevisions.GetObjectRevisionError} when the API answers with an error
    * status — narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -173,7 +123,7 @@ export class ObjectRevisions {
   }
 
   /**
-   * listObjectRevisions
+   * List an Object's revisions
    *
    * @remarks
    * Retrieve the version history of an Object, newest first by default. Revisions are immutable.
@@ -183,7 +133,7 @@ export class ObjectRevisions {
    * @throws {@link ObjectRevisions.ListObjectRevisionsError} when the API answers with an error
    * status — narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -207,7 +157,10 @@ export class ObjectRevisions {
           {
             name: "sort",
             value: request.sort,
-            schema: s.optional(s.lazy(() => sort1ListObjectRevisionsSchema)),
+            schema: s.defaulted(
+              sortCosmicRestApiV3ObjectRevisionsApiSchema,
+              SortCosmicRestApiV3ObjectRevisionsApi.CreatedAt2,
+            ),
           },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 1000) },
           { name: "skip", value: request.skip, schema: s.defaulted(s.int(), 0) },
@@ -232,50 +185,26 @@ export namespace ObjectRevisions {
     slug: string;
     /** The Object id. */
     objectId: string;
-    body: BucketsObjectsRevisionsRequest;
+    body: RevisionCreate;
   };
 
   export class CreateObjectRevisionError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsObjectsRevisions400ErrorModel", BucketsObjectsRevisions400ErrorModel>
-      | Declared<"bucketsObjectsRevisions401ErrorModel", BucketsObjectsRevisions401ErrorModel>
-      | Declared<"bucketsObjectsRevisions402ErrorModel", BucketsObjectsRevisions402ErrorModel>
-      | Declared<"bucketsObjectsRevisions404ErrorModel", BucketsObjectsRevisions404ErrorModel>
-      | Declared<"bucketsObjectsRevisions429ErrorModel", BucketsObjectsRevisions429ErrorModel>
-      | Declared<"bucketsObjectsRevisions500ErrorModel", BucketsObjectsRevisions500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateObjectRevisionError> = [
-      {
-        on: 400,
-        kind: "bucketsObjectsRevisions400ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions400ErrorModelInternalSchema },
-      },
-      {
-        on: 401,
-        kind: "bucketsObjectsRevisions401ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectsRevisions402ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectsRevisions404ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectsRevisions429ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectsRevisions500ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions500ErrorModelInternalSchema },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -317,81 +246,21 @@ export namespace ObjectRevisions {
 
   export class GetObjectRevisionError extends ApiError {
     declare readonly payload:
-      | Declared<
-          "bucketsObjectsRevisionsRevisionId400ErrorGetObjectRevision",
-          BucketsObjectsRevisionsRevisionId400ErrorGetObjectRevision
-        >
-      | Declared<
-          "bucketsObjectsRevisionsRevisionId401ErrorGetObjectRevision",
-          BucketsObjectsRevisionsRevisionId401ErrorGetObjectRevision
-        >
-      | Declared<
-          "bucketsObjectsRevisionsRevisionId402ErrorGetObjectRevision",
-          BucketsObjectsRevisionsRevisionId402ErrorGetObjectRevision
-        >
-      | Declared<
-          "bucketsObjectsRevisionsRevisionId404ErrorGetObjectRevision",
-          BucketsObjectsRevisionsRevisionId404ErrorGetObjectRevision
-        >
-      | Declared<
-          "bucketsObjectsRevisionsRevisionId429ErrorGetObjectRevision",
-          BucketsObjectsRevisionsRevisionId429ErrorGetObjectRevision
-        >
-      | Declared<
-          "bucketsObjectsRevisionsRevisionId500ErrorGetObjectRevision",
-          BucketsObjectsRevisionsRevisionId500ErrorGetObjectRevision
-        >
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetObjectRevisionError> = [
-      {
-        on: 400,
-        kind: "bucketsObjectsRevisionsRevisionId400ErrorGetObjectRevision",
-        decode: {
-          kind: "json",
-          schema: bucketsObjectsRevisionsRevisionId400ErrorGetObjectRevisionInternalSchema,
-        },
-      },
-      {
-        on: 401,
-        kind: "bucketsObjectsRevisionsRevisionId401ErrorGetObjectRevision",
-        decode: {
-          kind: "json",
-          schema: bucketsObjectsRevisionsRevisionId401ErrorGetObjectRevisionInternalSchema,
-        },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectsRevisionsRevisionId402ErrorGetObjectRevision",
-        decode: {
-          kind: "json",
-          schema: bucketsObjectsRevisionsRevisionId402ErrorGetObjectRevisionInternalSchema,
-        },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectsRevisionsRevisionId404ErrorGetObjectRevision",
-        decode: {
-          kind: "json",
-          schema: bucketsObjectsRevisionsRevisionId404ErrorGetObjectRevisionInternalSchema,
-        },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectsRevisionsRevisionId429ErrorGetObjectRevision",
-        decode: {
-          kind: "json",
-          schema: bucketsObjectsRevisionsRevisionId429ErrorGetObjectRevisionInternalSchema,
-        },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectsRevisionsRevisionId500ErrorGetObjectRevision",
-        decode: {
-          kind: "json",
-          schema: bucketsObjectsRevisionsRevisionId500ErrorGetObjectRevisionInternalSchema,
-        },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -414,8 +283,12 @@ export namespace ObjectRevisions {
      * and to reduce latency.
      */
     props?: string;
-    /** Sort order. Prefix with `-` for descending. */
-    sort?: Sort1ListObjectRevisions;
+    /**
+     * Sort order. Prefix with `-` for descending.
+     *
+     * @default SortCosmicRestApiV3ObjectRevisionsApi.CreatedAt2
+     */
+    sort?: SortCosmicRestApiV3ObjectRevisionsApi;
     /** Maximum number of results to return. @default 1000 */
     limit?: number;
     /**
@@ -447,7 +320,10 @@ export namespace ObjectRevisions {
       readKey: s.optional(s.string()),
       previewToken: s.optional(s.string()),
       props: s.optional(s.string()),
-      sort: s.optional(s.lazy(() => sort1ListObjectRevisionsSchema)),
+      sort: s.defaulted(
+        sortCosmicRestApiV3ObjectRevisionsApiSchema,
+        SortCosmicRestApiV3ObjectRevisionsApi.CreatedAt2,
+      ),
       limit: s.defaulted(s.int().check(s.gte(1)), 1000),
       skip: s.defaulted(s.int().check(s.gte(0)), 0),
       useCache: s.defaulted(s.boolean(), true),
@@ -457,45 +333,21 @@ export namespace ObjectRevisions {
 
   export class ListObjectRevisionsError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsObjectsRevisions400ErrorModel", BucketsObjectsRevisions400ErrorModel>
-      | Declared<"bucketsObjectsRevisions401ErrorModel", BucketsObjectsRevisions401ErrorModel>
-      | Declared<"bucketsObjectsRevisions402ErrorModel", BucketsObjectsRevisions402ErrorModel>
-      | Declared<"bucketsObjectsRevisions404ErrorModel", BucketsObjectsRevisions404ErrorModel>
-      | Declared<"bucketsObjectsRevisions429ErrorModel", BucketsObjectsRevisions429ErrorModel>
-      | Declared<"bucketsObjectsRevisions500ErrorModel", BucketsObjectsRevisions500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<ListObjectRevisionsError> = [
-      {
-        on: 400,
-        kind: "bucketsObjectsRevisions400ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions400ErrorModelInternalSchema },
-      },
-      {
-        on: 401,
-        kind: "bucketsObjectsRevisions401ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectsRevisions402ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectsRevisions404ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectsRevisions429ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectsRevisions500ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectsRevisions500ErrorModelInternalSchema },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 }

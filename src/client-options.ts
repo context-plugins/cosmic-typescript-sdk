@@ -10,7 +10,7 @@ type SdkClientOptions = ServerOptions & {
    * read key configured accept reads without one.
    *
    * @remarks
-   * Unset, it is read from `COSMICJS_COM_READ_KEY`.
+   * Unset, it is read from `COSMIC_READ_KEY`.
    */
   readonly readKey?: SecretProvider | undefined;
   /**
@@ -20,7 +20,7 @@ type SdkClientOptions = ServerOptions & {
    * documented form. Buckets with no write key configured accept writes without one.
    *
    * @remarks
-   * Unset, it is read from `COSMICJS_COM_WRITE_KEY`.
+   * Unset, it is read from `COSMIC_WRITE_KEY`.
    */
   readonly writeKey?: SecretProvider | undefined;
 };

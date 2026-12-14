@@ -6,44 +6,15 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import {
-  bucketsObjectTypesRequestUpdateObjectTypeSchema,
-  type BucketsObjectTypesRequestUpdateObjectType,
-} from "../models/buckets-object-types-request-update-object-type.js";
-import {
-  bucketsObjectTypesResponseSchema,
-  type BucketsObjectTypesResponse,
-} from "../models/buckets-object-types-response.js";
-import {
-  bucketsObjectTypes400ErrorModelInternalSchema,
-  type BucketsObjectTypes400ErrorModel,
-} from "../models/buckets-object-types400-error-model.js";
-import {
-  bucketsObjectTypes401ErrorModelInternalSchema,
-  type BucketsObjectTypes401ErrorModel,
-} from "../models/buckets-object-types401-error-model.js";
-import {
-  bucketsObjectTypes402ErrorModelInternalSchema,
-  type BucketsObjectTypes402ErrorModel,
-} from "../models/buckets-object-types402-error-model.js";
-import {
-  bucketsObjectTypes404ErrorModelInternalSchema,
-  type BucketsObjectTypes404ErrorModel,
-} from "../models/buckets-object-types404-error-model.js";
-import {
-  bucketsObjectTypes429ErrorModelInternalSchema,
-  type BucketsObjectTypes429ErrorModel,
-} from "../models/buckets-object-types429-error-model.js";
-import {
-  bucketsObjectTypes500ErrorModelInternalSchema,
-  type BucketsObjectTypes500ErrorModel,
-} from "../models/buckets-object-types500-error-model.js";
+import { errorInternalSchema, type Error } from "../models/error.js";
+import { messageResponseSchema, type MessageResponse } from "../models/message-response.js";
 import { objectTypeCreateSchema, type ObjectTypeCreate } from "../models/object-type-create.js";
 import {
   objectTypeListResponseSchema,
   type ObjectTypeListResponse,
 } from "../models/object-type-list-response.js";
 import { objectTypeResponseSchema, type ObjectTypeResponse } from "../models/object-type-response.js";
+import { objectTypeUpdateSchema, type ObjectTypeUpdate } from "../models/object-type-update.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -62,7 +33,7 @@ export class ObjectTypes {
   }
 
   /**
-   * createObjectType
+   * Create an Object type
    *
    * @remarks
    * Create a new Object type, defining the content model that its Objects will follow. Only `title`
@@ -74,7 +45,7 @@ export class ObjectTypes {
    * @throws {@link ObjectTypes.CreateObjectTypeError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -101,7 +72,7 @@ export class ObjectTypes {
   }
 
   /**
-   * deleteObjectType
+   * Delete an Object type
    *
    * @remarks
    * Delete an Object type and every Object in it. This is destructive and not reversible through
@@ -112,14 +83,14 @@ export class ObjectTypes {
    * @throws {@link ObjectTypes.DeleteObjectTypeError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
   deleteObjectType(
     request: ObjectTypes.DeleteObjectTypeRequest,
     options?: RequestOptions,
-  ): ApiPromise<BucketsObjectTypesResponse, ObjectTypes.DeleteObjectTypeError> {
+  ): ApiPromise<MessageResponse, ObjectTypes.DeleteObjectTypeError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -136,7 +107,7 @@ export class ObjectTypes {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: bucketsObjectTypesResponseSchema },
+        success: { kind: "json", schema: messageResponseSchema },
         errorFactory: ObjectTypes.DeleteObjectTypeError,
       },
       options,
@@ -144,7 +115,7 @@ export class ObjectTypes {
   }
 
   /**
-   * getObjectType
+   * Get an Object type
    *
    * @remarks
    * Retrieve a single Object type by its slug, including the full Metafield model. Use this when
@@ -156,7 +127,7 @@ export class ObjectTypes {
    * @throws {@link ObjectTypes.GetObjectTypeError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -189,7 +160,7 @@ export class ObjectTypes {
   }
 
   /**
-   * listObjectTypes
+   * List Object types
    *
    * @remarks
    * Retrieve every Object type in the Bucket, each with its full Metafield model. Use this to
@@ -202,7 +173,7 @@ export class ObjectTypes {
    * @throws {@link ObjectTypes.ListObjectTypesError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -232,7 +203,7 @@ export class ObjectTypes {
   }
 
   /**
-   * updateObjectType
+   * Update an Object type
    *
    * @remarks
    * Update an Object type in place. Only the properties you send are changed. Sending `metafields`
@@ -244,7 +215,7 @@ export class ObjectTypes {
    * @throws {@link ObjectTypes.UpdateObjectTypeError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -263,7 +234,7 @@ export class ObjectTypes {
         ],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: bucketsObjectTypesRequestUpdateObjectTypeSchema },
+        body: { kind: "json", value: request.body, schema: objectTypeUpdateSchema },
       },
       {
         success: { kind: "json", schema: objectTypeResponseSchema },
@@ -283,45 +254,21 @@ export namespace ObjectTypes {
 
   export class CreateObjectTypeError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsObjectTypes400ErrorModel", BucketsObjectTypes400ErrorModel>
-      | Declared<"bucketsObjectTypes401ErrorModel", BucketsObjectTypes401ErrorModel>
-      | Declared<"bucketsObjectTypes402ErrorModel", BucketsObjectTypes402ErrorModel>
-      | Declared<"bucketsObjectTypes404ErrorModel", BucketsObjectTypes404ErrorModel>
-      | Declared<"bucketsObjectTypes429ErrorModel", BucketsObjectTypes429ErrorModel>
-      | Declared<"bucketsObjectTypes500ErrorModel", BucketsObjectTypes500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateObjectTypeError> = [
-      {
-        on: 400,
-        kind: "bucketsObjectTypes400ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes400ErrorModelInternalSchema },
-      },
-      {
-        on: 401,
-        kind: "bucketsObjectTypes401ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectTypes402ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectTypes404ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectTypes429ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectTypes500ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes500ErrorModelInternalSchema },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -336,39 +283,19 @@ export namespace ObjectTypes {
 
   export class DeleteObjectTypeError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsObjectTypes401ErrorModel", BucketsObjectTypes401ErrorModel>
-      | Declared<"bucketsObjectTypes402ErrorModel", BucketsObjectTypes402ErrorModel>
-      | Declared<"bucketsObjectTypes404ErrorModel", BucketsObjectTypes404ErrorModel>
-      | Declared<"bucketsObjectTypes429ErrorModel", BucketsObjectTypes429ErrorModel>
-      | Declared<"bucketsObjectTypes500ErrorModel", BucketsObjectTypes500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteObjectTypeError> = [
-      {
-        on: 401,
-        kind: "bucketsObjectTypes401ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectTypes402ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectTypes404ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectTypes429ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectTypes500ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes500ErrorModelInternalSchema },
-      },
+      { on: 401, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -389,39 +316,19 @@ export namespace ObjectTypes {
 
   export class GetObjectTypeError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsObjectTypes401ErrorModel", BucketsObjectTypes401ErrorModel>
-      | Declared<"bucketsObjectTypes402ErrorModel", BucketsObjectTypes402ErrorModel>
-      | Declared<"bucketsObjectTypes404ErrorModel", BucketsObjectTypes404ErrorModel>
-      | Declared<"bucketsObjectTypes429ErrorModel", BucketsObjectTypes429ErrorModel>
-      | Declared<"bucketsObjectTypes500ErrorModel", BucketsObjectTypes500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetObjectTypeError> = [
-      {
-        on: 401,
-        kind: "bucketsObjectTypes401ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectTypes402ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectTypes404ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectTypes429ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectTypes500ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes500ErrorModelInternalSchema },
-      },
+      { on: 401, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -440,39 +347,19 @@ export namespace ObjectTypes {
 
   export class ListObjectTypesError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsObjectTypes401ErrorModel", BucketsObjectTypes401ErrorModel>
-      | Declared<"bucketsObjectTypes402ErrorModel", BucketsObjectTypes402ErrorModel>
-      | Declared<"bucketsObjectTypes404ErrorModel", BucketsObjectTypes404ErrorModel>
-      | Declared<"bucketsObjectTypes429ErrorModel", BucketsObjectTypes429ErrorModel>
-      | Declared<"bucketsObjectTypes500ErrorModel", BucketsObjectTypes500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<ListObjectTypesError> = [
-      {
-        on: 401,
-        kind: "bucketsObjectTypes401ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectTypes402ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectTypes404ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectTypes429ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectTypes500ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes500ErrorModelInternalSchema },
-      },
+      { on: 401, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
@@ -481,50 +368,26 @@ export namespace ObjectTypes {
     slug: string;
     /** The Object type slug, unique within the Bucket. */
     typeSlug: string;
-    body: BucketsObjectTypesRequestUpdateObjectType;
+    body: ObjectTypeUpdate;
   };
 
   export class UpdateObjectTypeError extends ApiError {
     declare readonly payload:
-      | Declared<"bucketsObjectTypes400ErrorModel", BucketsObjectTypes400ErrorModel>
-      | Declared<"bucketsObjectTypes401ErrorModel", BucketsObjectTypes401ErrorModel>
-      | Declared<"bucketsObjectTypes402ErrorModel", BucketsObjectTypes402ErrorModel>
-      | Declared<"bucketsObjectTypes404ErrorModel", BucketsObjectTypes404ErrorModel>
-      | Declared<"bucketsObjectTypes429ErrorModel", BucketsObjectTypes429ErrorModel>
-      | Declared<"bucketsObjectTypes500ErrorModel", BucketsObjectTypes500ErrorModel>
+      | Declared<"error", Error>
+      | Declared<"error2", Error>
+      | Declared<"error3", Error>
+      | Declared<"error4", Error>
+      | Declared<"error5", Error>
+      | Declared<"error6", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateObjectTypeError> = [
-      {
-        on: 400,
-        kind: "bucketsObjectTypes400ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes400ErrorModelInternalSchema },
-      },
-      {
-        on: 401,
-        kind: "bucketsObjectTypes401ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes401ErrorModelInternalSchema },
-      },
-      {
-        on: 402,
-        kind: "bucketsObjectTypes402ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes402ErrorModelInternalSchema },
-      },
-      {
-        on: 404,
-        kind: "bucketsObjectTypes404ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes404ErrorModelInternalSchema },
-      },
-      {
-        on: 429,
-        kind: "bucketsObjectTypes429ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes429ErrorModelInternalSchema },
-      },
-      {
-        on: 500,
-        kind: "bucketsObjectTypes500ErrorModel",
-        decode: { kind: "json", schema: bucketsObjectTypes500ErrorModelInternalSchema },
-      },
+      { on: 400, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 401, kind: "error2", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 402, kind: "error3", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 404, kind: "error4", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 429, kind: "error5", decode: { kind: "json", schema: errorInternalSchema } },
+      { on: 500, kind: "error6", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 }

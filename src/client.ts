@@ -44,7 +44,7 @@ import { buildServers, type Servers } from "./servers.js";
  * not the status line, as the signal that a path does not exist. The response names the host that
  * serves the path you probably wanted.
  */
-export class CosmicjsComClient {
+export class CosmicClient {
   readonly #rawClient: RawClient;
   readonly #servers: Servers;
   readonly #auth: AuthSchemes;
@@ -57,9 +57,9 @@ export class CosmicjsComClient {
 
   constructor(options: ClientOptions = {}) {
     this.#rawClient = new RawClient({
-      ...buildCoreClientOptions(options, "COSMICJS_COM_LOG"),
+      ...buildCoreClientOptions(options, "COSMIC_LOG"),
       defaultHeaders: [
-        { name: "User-Agent", value: "CosmicjsComClient/3.0.0 TypeScript", schema: s.string() },
+        { name: "User-Agent", value: "CosmicClient/3.0.0 TypeScript", schema: s.string() },
         { name: "X-APIMatic-Lang", value: "TypeScript", schema: s.string() },
         { name: "X-APIMatic-Package-Version", value: "3.0.0", schema: s.string() },
         { name: "X-APIMatic-Gen-Version", value: "4.0.0", schema: s.string() },

@@ -4,19 +4,9 @@ import type { RequestOptions } from "../core/api-request.js";
 import { noneAuth } from "../core/auth/schemes.js";
 import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
-import {
-  openapiJsonResponseGetOpenApiSpecSchema,
-  type OpenapiJsonResponseGetOpenApiSpec,
-} from "../models/openapi-json-response-get-open-api-spec.js";
-import {
-  openapiJson500ErrorGetOpenApiSpecInternalSchema,
-  type OpenapiJson500ErrorGetOpenApiSpec,
-} from "../models/openapi-json500-error-get-open-api-spec.js";
+import { errorInternalSchema, type Error } from "../models/error.js";
+import { openapiJsonResponseSchema, type OpenapiJsonResponse } from "../models/openapi-json-response.js";
 import { statusResponseSchema, type StatusResponse } from "../models/status-response.js";
-import {
-  status500ErrorGetStatusInternalSchema,
-  type Status500ErrorGetStatus,
-} from "../models/status500-error-get-status.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -32,7 +22,7 @@ export class StatusApi {
   }
 
   /**
-   * getOpenApiSpec
+   * Get this OpenAPI document
    *
    * @remarks
    * Retrieve the machine-readable description of this API. Requires no authentication. Also served
@@ -43,13 +33,11 @@ export class StatusApi {
    * @throws {@link StatusApi.GetOpenApiSpecError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  getOpenApiSpec(
-    options?: RequestOptions,
-  ): ApiPromise<OpenapiJsonResponseGetOpenApiSpec, StatusApi.GetOpenApiSpecError> {
+  getOpenApiSpec(options?: RequestOptions): ApiPromise<OpenapiJsonResponse, StatusApi.GetOpenApiSpecError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -61,7 +49,7 @@ export class StatusApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: openapiJsonResponseGetOpenApiSpecSchema },
+        success: { kind: "json", schema: openapiJsonResponseSchema },
         errorFactory: StatusApi.GetOpenApiSpecError,
       },
       options,
@@ -69,7 +57,7 @@ export class StatusApi {
   }
 
   /**
-   * getStatus
+   * Check API status
    *
    * @remarks
    * Confirm the API is reachable and learn which AWS region served the request. Requires no
@@ -80,7 +68,7 @@ export class StatusApi {
    * @throws {@link StatusApi.GetStatusError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link CosmicjsComError} when no usable response was produced: a connection failure, a
+   * @throws {@link CosmicError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -106,28 +94,18 @@ export class StatusApi {
 
 export namespace StatusApi {
   export class GetOpenApiSpecError extends ApiError {
-    declare readonly payload:
-      | Declared<"openapiJson500ErrorGetOpenApiSpec", OpenapiJson500ErrorGetOpenApiSpec>
-      | Undeclared;
+    declare readonly payload: Declared<"error", Error> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetOpenApiSpecError> = [
-      {
-        on: 500,
-        kind: "openapiJson500ErrorGetOpenApiSpec",
-        decode: { kind: "json", schema: openapiJson500ErrorGetOpenApiSpecInternalSchema },
-      },
+      { on: 500, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 
   export class GetStatusError extends ApiError {
-    declare readonly payload: Declared<"status500ErrorGetStatus", Status500ErrorGetStatus> | Undeclared;
+    declare readonly payload: Declared<"error", Error> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetStatusError> = [
-      {
-        on: 500,
-        kind: "status500ErrorGetStatus",
-        decode: { kind: "json", schema: status500ErrorGetStatusInternalSchema },
-      },
+      { on: 500, kind: "error", decode: { kind: "json", schema: errorInternalSchema } },
     ];
   }
 }

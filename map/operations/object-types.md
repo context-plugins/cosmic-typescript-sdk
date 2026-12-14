@@ -4,7 +4,7 @@
 
 Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 operations · Request and error types: namespace `ObjectTypes`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `cosmicjs-com`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `cosmic`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### createObjectType
 
@@ -14,8 +14,8 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ObjectTypeResponse`
-- **Error**: `CosmicjsComError` with `kind: "api"`, an instance of `ObjectTypes.CreateObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"bucketsObjectTypes400ErrorModel"` [400] `BucketsObjectTypes400ErrorModel` · `"bucketsObjectTypes401ErrorModel"` [401] `BucketsObjectTypes401ErrorModel` · `"bucketsObjectTypes402ErrorModel"` [402] `BucketsObjectTypes402ErrorModel` · `"bucketsObjectTypes404ErrorModel"` [404] `BucketsObjectTypes404ErrorModel` · `"bucketsObjectTypes429ErrorModel"` [429] `BucketsObjectTypes429ErrorModel` · `"bucketsObjectTypes500ErrorModel"` [500] `BucketsObjectTypes500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error**: `CosmicError` with `kind: "api"`, an instance of `ObjectTypes.CreateObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"error3"` [402] `Error` · `"error4"` [404] `Error` · `"error5"` [429] `Error` · `"error6"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ObjectTypes.CreateObjectTypeRequest` (2):
 
@@ -28,23 +28,18 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 | --- | --- | --- |
 | `ObjectTypeCreate` | `objectTypeCreateSchema` | `src/models/object-type-create.ts` |
 | `ObjectTypeResponse` | `objectTypeResponseSchema` | `src/models/object-type-response.ts` |
-| `BucketsObjectTypes400ErrorModel` | `bucketsObjectTypes400ErrorModelSchema` | `src/models/buckets-object-types400-error-model.ts` |
-| `BucketsObjectTypes401ErrorModel` | `bucketsObjectTypes401ErrorModelSchema` | `src/models/buckets-object-types401-error-model.ts` |
-| `BucketsObjectTypes402ErrorModel` | `bucketsObjectTypes402ErrorModelSchema` | `src/models/buckets-object-types402-error-model.ts` |
-| `BucketsObjectTypes404ErrorModel` | `bucketsObjectTypes404ErrorModelSchema` | `src/models/buckets-object-types404-error-model.ts` |
-| `BucketsObjectTypes429ErrorModel` | `bucketsObjectTypes429ErrorModelSchema` | `src/models/buckets-object-types429-error-model.ts` |
-| `BucketsObjectTypes500ErrorModel` | `bucketsObjectTypes500ErrorModelSchema` | `src/models/buckets-object-types500-error-model.ts` |
+| `Error` | `errorSchema` | `src/models/error.ts` |
 
 ### deleteObjectType
 
-- **Signature**: `deleteObjectType(request: ObjectTypes.DeleteObjectTypeRequest, options?: RequestOptions): ApiPromise<BucketsObjectTypesResponse, ObjectTypes.DeleteObjectTypeError>`
+- **Signature**: `deleteObjectType(request: ObjectTypes.DeleteObjectTypeRequest, options?: RequestOptions): ApiPromise<MessageResponse, ObjectTypes.DeleteObjectTypeError>`
 - **Wire**: `DELETE /buckets/{slug}/object-types/{type_slug}`
 - **Auth**: `writeKey`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `BucketsObjectTypesResponse`
-- **Error**: `CosmicjsComError` with `kind: "api"`, an instance of `ObjectTypes.DeleteObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"bucketsObjectTypes401ErrorModel"` [401] `BucketsObjectTypes401ErrorModel` · `"bucketsObjectTypes402ErrorModel"` [402] `BucketsObjectTypes402ErrorModel` · `"bucketsObjectTypes404ErrorModel"` [404] `BucketsObjectTypes404ErrorModel` · `"bucketsObjectTypes429ErrorModel"` [429] `BucketsObjectTypes429ErrorModel` · `"bucketsObjectTypes500ErrorModel"` [500] `BucketsObjectTypes500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Returns**: `MessageResponse`
+- **Error**: `CosmicError` with `kind: "api"`, an instance of `ObjectTypes.DeleteObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error arms**: `"error"` [401] `Error` · `"error2"` [402] `Error` · `"error3"` [404] `Error` · `"error4"` [429] `Error` · `"error5"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ObjectTypes.DeleteObjectTypeRequest` (3):
 
@@ -56,12 +51,8 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `BucketsObjectTypesResponse` | `bucketsObjectTypesResponseSchema` | `src/models/buckets-object-types-response.ts` |
-| `BucketsObjectTypes401ErrorModel` | `bucketsObjectTypes401ErrorModelSchema` | `src/models/buckets-object-types401-error-model.ts` |
-| `BucketsObjectTypes402ErrorModel` | `bucketsObjectTypes402ErrorModelSchema` | `src/models/buckets-object-types402-error-model.ts` |
-| `BucketsObjectTypes404ErrorModel` | `bucketsObjectTypes404ErrorModelSchema` | `src/models/buckets-object-types404-error-model.ts` |
-| `BucketsObjectTypes429ErrorModel` | `bucketsObjectTypes429ErrorModelSchema` | `src/models/buckets-object-types429-error-model.ts` |
-| `BucketsObjectTypes500ErrorModel` | `bucketsObjectTypes500ErrorModelSchema` | `src/models/buckets-object-types500-error-model.ts` |
+| `MessageResponse` | `messageResponseSchema` | `src/models/message-response.ts` |
+| `Error` | `errorSchema` | `src/models/error.ts` |
 
 ### getObjectType
 
@@ -70,8 +61,8 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 - **Auth**: `readKey`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ObjectTypeResponse`
-- **Error**: `CosmicjsComError` with `kind: "api"`, an instance of `ObjectTypes.GetObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"bucketsObjectTypes401ErrorModel"` [401] `BucketsObjectTypes401ErrorModel` · `"bucketsObjectTypes402ErrorModel"` [402] `BucketsObjectTypes402ErrorModel` · `"bucketsObjectTypes404ErrorModel"` [404] `BucketsObjectTypes404ErrorModel` · `"bucketsObjectTypes429ErrorModel"` [429] `BucketsObjectTypes429ErrorModel` · `"bucketsObjectTypes500ErrorModel"` [500] `BucketsObjectTypes500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error**: `CosmicError` with `kind: "api"`, an instance of `ObjectTypes.GetObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error arms**: `"error"` [401] `Error` · `"error2"` [402] `Error` · `"error3"` [404] `Error` · `"error4"` [429] `Error` · `"error5"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ObjectTypes.GetObjectTypeRequest` (4):
 
@@ -85,11 +76,7 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ObjectTypeResponse` | `objectTypeResponseSchema` | `src/models/object-type-response.ts` |
-| `BucketsObjectTypes401ErrorModel` | `bucketsObjectTypes401ErrorModelSchema` | `src/models/buckets-object-types401-error-model.ts` |
-| `BucketsObjectTypes402ErrorModel` | `bucketsObjectTypes402ErrorModelSchema` | `src/models/buckets-object-types402-error-model.ts` |
-| `BucketsObjectTypes404ErrorModel` | `bucketsObjectTypes404ErrorModelSchema` | `src/models/buckets-object-types404-error-model.ts` |
-| `BucketsObjectTypes429ErrorModel` | `bucketsObjectTypes429ErrorModelSchema` | `src/models/buckets-object-types429-error-model.ts` |
-| `BucketsObjectTypes500ErrorModel` | `bucketsObjectTypes500ErrorModelSchema` | `src/models/buckets-object-types500-error-model.ts` |
+| `Error` | `errorSchema` | `src/models/error.ts` |
 
 ### listObjectTypes
 
@@ -98,8 +85,8 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 - **Auth**: `readKey`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ObjectTypeListResponse`
-- **Error**: `CosmicjsComError` with `kind: "api"`, an instance of `ObjectTypes.ListObjectTypesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"bucketsObjectTypes401ErrorModel"` [401] `BucketsObjectTypes401ErrorModel` · `"bucketsObjectTypes402ErrorModel"` [402] `BucketsObjectTypes402ErrorModel` · `"bucketsObjectTypes404ErrorModel"` [404] `BucketsObjectTypes404ErrorModel` · `"bucketsObjectTypes429ErrorModel"` [429] `BucketsObjectTypes429ErrorModel` · `"bucketsObjectTypes500ErrorModel"` [500] `BucketsObjectTypes500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error**: `CosmicError` with `kind: "api"`, an instance of `ObjectTypes.ListObjectTypesError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error arms**: `"error"` [401] `Error` · `"error2"` [402] `Error` · `"error3"` [404] `Error` · `"error4"` [429] `Error` · `"error5"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ObjectTypes.ListObjectTypesRequest` (3):
 
@@ -112,11 +99,7 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ObjectTypeListResponse` | `objectTypeListResponseSchema` | `src/models/object-type-list-response.ts` |
-| `BucketsObjectTypes401ErrorModel` | `bucketsObjectTypes401ErrorModelSchema` | `src/models/buckets-object-types401-error-model.ts` |
-| `BucketsObjectTypes402ErrorModel` | `bucketsObjectTypes402ErrorModelSchema` | `src/models/buckets-object-types402-error-model.ts` |
-| `BucketsObjectTypes404ErrorModel` | `bucketsObjectTypes404ErrorModelSchema` | `src/models/buckets-object-types404-error-model.ts` |
-| `BucketsObjectTypes429ErrorModel` | `bucketsObjectTypes429ErrorModelSchema` | `src/models/buckets-object-types429-error-model.ts` |
-| `BucketsObjectTypes500ErrorModel` | `bucketsObjectTypes500ErrorModelSchema` | `src/models/buckets-object-types500-error-model.ts` |
+| `Error` | `errorSchema` | `src/models/error.ts` |
 
 ### updateObjectType
 
@@ -126,8 +109,8 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ObjectTypeResponse`
-- **Error**: `CosmicjsComError` with `kind: "api"`, an instance of `ObjectTypes.UpdateObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"bucketsObjectTypes400ErrorModel"` [400] `BucketsObjectTypes400ErrorModel` · `"bucketsObjectTypes401ErrorModel"` [401] `BucketsObjectTypes401ErrorModel` · `"bucketsObjectTypes402ErrorModel"` [402] `BucketsObjectTypes402ErrorModel` · `"bucketsObjectTypes404ErrorModel"` [404] `BucketsObjectTypes404ErrorModel` · `"bucketsObjectTypes429ErrorModel"` [429] `BucketsObjectTypes429ErrorModel` · `"bucketsObjectTypes500ErrorModel"` [500] `BucketsObjectTypes500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error**: `CosmicError` with `kind: "api"`, an instance of `ObjectTypes.UpdateObjectTypeError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"error3"` [402] `Error` · `"error4"` [404] `Error` · `"error5"` [429] `Error` · `"error6"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ObjectTypes.UpdateObjectTypeRequest` (3):
 
@@ -135,16 +118,11 @@ Accessor: `client.objectTypes` · Source: `src/resources/object-types.ts` · 5 o
 | --- | --- | --- | --- | --- |
 | `slug` | `path` | — | `string` | yes |
 | `typeSlug` | `path` | `type_slug` | `string` | yes |
-| `body` | `body` | — | `BucketsObjectTypesRequestUpdateObjectType` | yes |
+| `body` | `body` | — | `ObjectTypeUpdate` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `BucketsObjectTypesRequestUpdateObjectType` | `bucketsObjectTypesRequestUpdateObjectTypeSchema` | `src/models/buckets-object-types-request-update-object-type.ts` |
+| `ObjectTypeUpdate` | `objectTypeUpdateSchema` | `src/models/object-type-update.ts` |
 | `ObjectTypeResponse` | `objectTypeResponseSchema` | `src/models/object-type-response.ts` |
-| `BucketsObjectTypes400ErrorModel` | `bucketsObjectTypes400ErrorModelSchema` | `src/models/buckets-object-types400-error-model.ts` |
-| `BucketsObjectTypes401ErrorModel` | `bucketsObjectTypes401ErrorModelSchema` | `src/models/buckets-object-types401-error-model.ts` |
-| `BucketsObjectTypes402ErrorModel` | `bucketsObjectTypes402ErrorModelSchema` | `src/models/buckets-object-types402-error-model.ts` |
-| `BucketsObjectTypes404ErrorModel` | `bucketsObjectTypes404ErrorModelSchema` | `src/models/buckets-object-types404-error-model.ts` |
-| `BucketsObjectTypes429ErrorModel` | `bucketsObjectTypes429ErrorModelSchema` | `src/models/buckets-object-types429-error-model.ts` |
-| `BucketsObjectTypes500ErrorModel` | `bucketsObjectTypes500ErrorModelSchema` | `src/models/buckets-object-types500-error-model.ts` |
+| `Error` | `errorSchema` | `src/models/error.ts` |
 

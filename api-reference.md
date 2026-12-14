@@ -1,6 +1,6 @@
 # Reference
 
-> Source: [CosmicjsComClient](src/client.ts)
+> Source: [CosmicClient](src/client.ts)
 
 ## Blocks
 
@@ -86,7 +86,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BlocksResponse, Blocks.ListBlocksError&gt;</code>, with `result.value` of type <code>[BlocksResponse](src/models/blocks-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -101,7 +101,7 @@ if (result.ok) {
 > Source: [MediaApi](src/resources/media-api.ts)
 
 <details>
-<summary><code>deleteMedia(request: MediaApi.DeleteMediaRequest, options?: RequestOptions): ApiPromise&lt;BucketsMediaResponse, MediaApi.DeleteMediaError&gt;</code></summary>
+<summary><code>deleteMedia(request: MediaApi.DeleteMediaRequest, options?: RequestOptions): ApiPromise&lt;MessageResponse, MediaApi.DeleteMediaError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -127,7 +127,7 @@ try {
     slug: "my-bucket",
     mediaId: "602fd622853cca45f4c9fd96",
   });
-  // TODO: Handle 'response' of type BucketsMediaResponse
+  // TODO: Handle 'response' of type MessageResponse
 } catch (err) {
   // TODO: Handle 'err' of type MediaApi.DeleteMediaError, discriminated with 'err.payload.kind'
 }
@@ -147,7 +147,7 @@ const result = await client.mediaApi
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BucketsMediaResponse
+  // TODO: Use 'result.value' of type MessageResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -177,15 +177,15 @@ if (result.ok) {
 
 **Direct**: `await client.mediaApi.deleteMedia(request)`
 
-- **OnSuccess**: <code>[BucketsMediaResponse](src/models/buckets-media-response.ts)</code>
+- **OnSuccess**: <code>[MessageResponse](src/models/message-response.ts)</code>
 - **OnError**: throws <code>[MediaApi.DeleteMediaError](src/resources/media-api.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.mediaApi.deleteMedia(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BucketsMediaResponse, MediaApi.DeleteMediaError&gt;</code>, with `result.value` of type <code>[BucketsMediaResponse](src/models/buckets-media-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;MessageResponse, MediaApi.DeleteMediaError&gt;</code>, with `result.value` of type <code>[MessageResponse](src/models/message-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -288,7 +288,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;MediaResponse, MediaApi.GetMediaError&gt;</code>, with `result.value` of type <code>[MediaResponse](src/models/media-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -372,7 +372,7 @@ if (result.ok) {
 | <code>readKey?</code> | <code>string</code> | The Bucket read key. Required unless the Bucket has no read key configured. |
 | <code>query?</code> | <code>string</code> | A URL-encoded JSON object used to filter results. Follows MongoDB comparison (`$eq`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$all`, `$ne`, `$nin`), evaluation (`$regex` with `$options`), and logical (`$and`, `$or`, `$not`, `$nor`) operators. Query Object Relationship Metafields by the related Object's `id`, not its `slug`. |
 | <code>props?</code> | <code>string</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency. |
-| <code>sort?</code> | <code>[SortListMedia](src/models/sort-list-media.ts)</code> | Sort order. Prefix with `-` for descending. |
+| <code>sort?</code> | <code>[Sort](src/models/sort.ts)</code> | Sort order. Prefix with `-` for descending. |
 | <code>limit?</code> | <code>number</code> | Maximum number of results to return.<br>**Default**: 1000 |
 | <code>skip?</code> | <code>number</code> | Offset pagination: number of results to skip. Use `after` instead for large collections. Only one of `skip` and `after` may be used.<br>**Default**: 0 |
 | <code>useCache?</code> | <code>boolean</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: true |
@@ -396,7 +396,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;MediaListResponse, MediaApi.ListMediaError&gt;</code>, with `result.value` of type <code>[MediaListResponse](src/models/media-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -476,7 +476,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>slug</code> | <code>string</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>mediaId</code> | <code>string</code> | The media id. |
-| <code>body</code> | <code>[BucketsMediaRequest](src/models/buckets-media-request.ts)</code> | - |
+| <code>body</code> | <code>[MediaUpdate](src/models/media-update.ts)</code> | - |
 
 </dd>
 </dl>
@@ -496,7 +496,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;MediaResponse, MediaApi.UpdateMediaError&gt;</code>, with `result.value` of type <code>[MediaResponse](src/models/media-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -588,7 +588,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>slug</code> | <code>string</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>objectId</code> | <code>string</code> | The Object id. |
-| <code>body</code> | <code>[BucketsObjectsRevisionsRequest](src/models/buckets-objects-revisions-request.ts)</code> | - |
+| <code>body</code> | <code>[RevisionCreate](src/models/revision-create.ts)</code> | - |
 
 </dd>
 </dl>
@@ -608,7 +608,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;RevisionResponse, ObjectRevisions.CreateObjectRevisionError&gt;</code>, with `result.value` of type <code>[RevisionResponse](src/models/revision-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -715,7 +715,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;RevisionResponse, ObjectRevisions.GetObjectRevisionError&gt;</code>, with `result.value` of type <code>[RevisionResponse](src/models/revision-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -798,7 +798,7 @@ if (result.ok) {
 | <code>readKey?</code> | <code>string</code> | The Bucket read key. Required unless the Bucket has no read key configured. |
 | <code>previewToken?</code> | <code>string</code> | A short-lived JWT issued by the Cosmic dashboard (object editor > Preview). When present and valid, the request is treated as `status=any` so the latest draft is returned. Bound to one Bucket for one hour. Still requires `read_key`. Invalid or expired tokens return 401. |
 | <code>props?</code> | <code>string</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency. |
-| <code>sort?</code> | <code>[Sort1ListObjectRevisions](src/models/sort1-list-object-revisions.ts)</code> | Sort order. Prefix with `-` for descending. |
+| <code>sort?</code> | <code>[SortCosmicRestApiV3ObjectRevisionsApi](src/models/sort-cosmic-rest-api-v3-object-revisions-api.ts)</code> | Sort order. Prefix with `-` for descending.<br>**Default**: "-created_at" |
 | <code>limit?</code> | <code>number</code> | Maximum number of results to return.<br>**Default**: 1000 |
 | <code>skip?</code> | <code>number</code> | Offset pagination: number of results to skip. Use `after` instead for large collections. Only one of `skip` and `after` may be used.<br>**Default**: 0 |
 | <code>useCache?</code> | <code>boolean</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: true |
@@ -822,7 +822,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;RevisionListResponse, ObjectRevisions.ListObjectRevisionsError&gt;</code>, with `result.value` of type <code>[RevisionListResponse](src/models/revision-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -920,7 +920,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectTypeResponse, ObjectTypes.CreateObjectTypeError&gt;</code>, with `result.value` of type <code>[ObjectTypeResponse](src/models/object-type-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -931,7 +931,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteObjectType(request: ObjectTypes.DeleteObjectTypeRequest, options?: RequestOptions): ApiPromise&lt;BucketsObjectTypesResponse, ObjectTypes.DeleteObjectTypeError&gt;</code></summary>
+<summary><code>deleteObjectType(request: ObjectTypes.DeleteObjectTypeRequest, options?: RequestOptions): ApiPromise&lt;MessageResponse, ObjectTypes.DeleteObjectTypeError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -954,7 +954,7 @@ Delete an Object type and every Object in it. This is destructive and not revers
 ```ts
 try {
   const response = await client.objectTypes.deleteObjectType({ slug: "my-bucket", typeSlug: "blog-posts" });
-  // TODO: Handle 'response' of type BucketsObjectTypesResponse
+  // TODO: Handle 'response' of type MessageResponse
 } catch (err) {
   // TODO: Handle 'err' of type ObjectTypes.DeleteObjectTypeError, discriminated with 'err.payload.kind'
 }
@@ -974,7 +974,7 @@ const result = await client.objectTypes
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BucketsObjectTypesResponse
+  // TODO: Use 'result.value' of type MessageResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1004,15 +1004,15 @@ if (result.ok) {
 
 **Direct**: `await client.objectTypes.deleteObjectType(request)`
 
-- **OnSuccess**: <code>[BucketsObjectTypesResponse](src/models/buckets-object-types-response.ts)</code>
+- **OnSuccess**: <code>[MessageResponse](src/models/message-response.ts)</code>
 - **OnError**: throws <code>[ObjectTypes.DeleteObjectTypeError](src/resources/object-types.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.objectTypes.deleteObjectType(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BucketsObjectTypesResponse, ObjectTypes.DeleteObjectTypeError&gt;</code>, with `result.value` of type <code>[BucketsObjectTypesResponse](src/models/buckets-object-types-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;MessageResponse, ObjectTypes.DeleteObjectTypeError&gt;</code>, with `result.value` of type <code>[MessageResponse](src/models/message-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1105,7 +1105,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectTypeResponse, ObjectTypes.GetObjectTypeError&gt;</code>, with `result.value` of type <code>[ObjectTypeResponse](src/models/object-type-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1195,7 +1195,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectTypeListResponse, ObjectTypes.ListObjectTypesError&gt;</code>, with `result.value` of type <code>[ObjectTypeListResponse](src/models/object-type-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1275,7 +1275,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>slug</code> | <code>string</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>typeSlug</code> | <code>string</code> | The Object type slug, unique within the Bucket. |
-| <code>body</code> | <code>[BucketsObjectTypesRequestUpdateObjectType](src/models/buckets-object-types-request-update-object-type.ts)</code> | - |
+| <code>body</code> | <code>[ObjectTypeUpdate](src/models/object-type-update.ts)</code> | - |
 
 </dd>
 </dl>
@@ -1295,7 +1295,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectTypeResponse, ObjectTypes.UpdateObjectTypeError&gt;</code>, with `result.value` of type <code>[ObjectTypeResponse](src/models/object-type-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1310,7 +1310,7 @@ if (result.ok) {
 > Source: [Objects](src/resources/objects.ts)
 
 <details>
-<summary><code>batchObjects(request: Objects.BatchObjectsRequest, options?: RequestOptions): ApiPromise&lt;BucketsObjectsBatchResponse, Objects.BatchObjectsError&gt;</code></summary>
+<summary><code>batchObjects(request: Objects.BatchObjectsRequest, options?: RequestOptions): ApiPromise&lt;BatchResponse, Objects.BatchObjectsError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1342,7 +1342,7 @@ try {
       ],
     },
   });
-  // TODO: Handle 'response' of type BucketsObjectsBatchResponse
+  // TODO: Handle 'response' of type BatchResponse
 } catch (err) {
   // TODO: Handle 'err' of type Objects.BatchObjectsError, discriminated with 'err.payload.kind'
 }
@@ -1371,7 +1371,7 @@ const result = await client.objects
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BucketsObjectsBatchResponse
+  // TODO: Use 'result.value' of type BatchResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1400,15 +1400,15 @@ if (result.ok) {
 
 **Direct**: `await client.objects.batchObjects(request)`
 
-- **OnSuccess**: <code>[BucketsObjectsBatchResponse](src/models/buckets-objects-batch-response.ts)</code>
+- **OnSuccess**: <code>[BatchResponse](src/models/batch-response.ts)</code>
 - **OnError**: throws <code>[Objects.BatchObjectsError](src/resources/objects.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.objects.batchObjects(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BucketsObjectsBatchResponse, Objects.BatchObjectsError&gt;</code>, with `result.value` of type <code>[BucketsObjectsBatchResponse](src/models/buckets-objects-batch-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BatchResponse, Objects.BatchObjectsError&gt;</code>, with `result.value` of type <code>[BatchResponse](src/models/batch-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1521,7 +1521,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectResponse, Objects.CreateObjectError&gt;</code>, with `result.value` of type <code>[ObjectResponse](src/models/object-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1532,7 +1532,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteObject(request: Objects.DeleteObjectRequest, options?: RequestOptions): ApiPromise&lt;BucketsObjectsResponse, Objects.DeleteObjectError&gt;</code></summary>
+<summary><code>deleteObject(request: Objects.DeleteObjectRequest, options?: RequestOptions): ApiPromise&lt;MessageResponse, Objects.DeleteObjectError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1558,7 +1558,7 @@ try {
     slug: "my-bucket",
     objectId: "5ff75368c2dfa81a91695cec",
   });
-  // TODO: Handle 'response' of type BucketsObjectsResponse
+  // TODO: Handle 'response' of type MessageResponse
 } catch (err) {
   // TODO: Handle 'err' of type Objects.DeleteObjectError, discriminated with 'err.payload.kind'
 }
@@ -1578,7 +1578,7 @@ const result = await client.objects
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BucketsObjectsResponse
+  // TODO: Use 'result.value' of type MessageResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1608,15 +1608,15 @@ if (result.ok) {
 
 **Direct**: `await client.objects.deleteObject(request)`
 
-- **OnSuccess**: <code>[BucketsObjectsResponse](src/models/buckets-objects-response.ts)</code>
+- **OnSuccess**: <code>[MessageResponse](src/models/message-response.ts)</code>
 - **OnError**: throws <code>[Objects.DeleteObjectError](src/resources/objects.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.objects.deleteObject(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BucketsObjectsResponse, Objects.DeleteObjectError&gt;</code>, with `result.value` of type <code>[BucketsObjectsResponse](src/models/buckets-objects-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;MessageResponse, Objects.DeleteObjectError&gt;</code>, with `result.value` of type <code>[MessageResponse](src/models/message-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1699,7 +1699,7 @@ if (result.ok) {
 | <code>readKey?</code> | <code>string</code> | The Bucket read key. Required unless the Bucket has no read key configured. |
 | <code>previewToken?</code> | <code>string</code> | A short-lived JWT issued by the Cosmic dashboard (object editor > Preview). When present and valid, the request is treated as `status=any` so the latest draft is returned. Bound to one Bucket for one hour. Still requires `read_key`. Invalid or expired tokens return 401. |
 | <code>props?</code> | <code>string</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency. |
-| <code>status?</code> | <code>[Status4VariantPumbdl](src/models/status4-variant-pumbdl.ts)</code> | Which version of each Object to return. `any` returns the latest draft or published version. |
+| <code>status?</code> | <code>[StatusAny](src/models/status-any.ts)</code> | Which version of each Object to return. `any` returns the latest draft or published version.<br>**Default**: "published" |
 | <code>depth?</code> | <code>number</code> | How many levels of Object Relationship Metafields to resolve into nested Objects. Circular references are rejected.<br>**Default**: 0 |
 | <code>useCache?</code> | <code>boolean</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: true |
 | <code>pretty?</code> | <code>boolean</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: false |
@@ -1722,7 +1722,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectResponse, Objects.GetObjectError&gt;</code>, with `result.value` of type <code>[ObjectResponse](src/models/object-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1809,7 +1809,7 @@ if (result.ok) {
 | <code>previewToken?</code> | <code>string</code> | A short-lived JWT issued by the Cosmic dashboard (object editor > Preview). When present and valid, the request is treated as `status=any` so the latest draft is returned. Bound to one Bucket for one hour. Still requires `read_key`. Invalid or expired tokens return 401. |
 | <code>query?</code> | <code>string</code> | A URL-encoded JSON object used to filter results. Follows MongoDB comparison (`$eq`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$all`, `$ne`, `$nin`), evaluation (`$regex` with `$options`), and logical (`$and`, `$or`, `$not`, `$nor`) operators. Query Object Relationship Metafields by the related Object's `id`, not its `slug`. |
 | <code>props?</code> | <code>string</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency. |
-| <code>status?</code> | <code>[Status4VariantPumbdl](src/models/status4-variant-pumbdl.ts)</code> | Which version of each Object to return. `any` returns the latest draft or published version. |
+| <code>status?</code> | <code>[StatusAny](src/models/status-any.ts)</code> | Which version of each Object to return. `any` returns the latest draft or published version.<br>**Default**: "published" |
 | <code>sort?</code> | <code>string</code> | Sort order. Prefix with `-` for descending. Sorting by `metadata.$key` requires that Metafield to be marked sortable under Object type > Settings, and is limited to two sortable Metafields per type.<br>**Default**: "-order" |
 | <code>limit?</code> | <code>number</code> | Maximum number of results to return.<br>**Default**: 1000 |
 | <code>skip?</code> | <code>number</code> | Offset pagination: number of results to skip. Use `after` instead for large collections. Only one of `skip` and `after` may be used.<br>**Default**: 0 |
@@ -1836,7 +1836,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectListResponse, Objects.ListObjectsError&gt;</code>, with `result.value` of type <code>[ObjectListResponse](src/models/object-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1916,7 +1916,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>slug</code> | <code>string</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>objectId</code> | <code>string</code> | The Object id. |
-| <code>body</code> | <code>[BucketsObjectsRequestUpdateObject](src/models/buckets-objects-request-update-object.ts)</code> | - |
+| <code>body</code> | <code>[ObjectUpdate](src/models/object-update.ts)</code> | - |
 
 </dd>
 </dl>
@@ -1936,7 +1936,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ObjectResponse, Objects.UpdateObjectError&gt;</code>, with `result.value` of type <code>[ObjectResponse](src/models/object-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1951,7 +1951,7 @@ if (result.ok) {
 > Source: [StatusApi](src/resources/status-api.ts)
 
 <details>
-<summary><code>getOpenApiSpec(options?: RequestOptions): ApiPromise&lt;OpenapiJsonResponseGetOpenApiSpec, StatusApi.GetOpenApiSpecError&gt;</code></summary>
+<summary><code>getOpenApiSpec(options?: RequestOptions): ApiPromise&lt;OpenapiJsonResponse, StatusApi.GetOpenApiSpecError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1974,7 +1974,7 @@ Retrieve the machine-readable description of this API. Requires no authenticatio
 ```ts
 try {
   const response = await client.statusApi.getOpenApiSpec();
-  // TODO: Handle 'response' of type OpenapiJsonResponseGetOpenApiSpec
+  // TODO: Handle 'response' of type OpenapiJsonResponse
 } catch (err) {
   // TODO: Handle 'err' of type StatusApi.GetOpenApiSpecError, discriminated with 'err.payload.kind'
 }
@@ -1992,7 +1992,7 @@ try {
 const result = await client.statusApi.getOpenApiSpec().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type OpenapiJsonResponseGetOpenApiSpec
+  // TODO: Use 'result.value' of type OpenapiJsonResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2008,15 +2008,15 @@ if (result.ok) {
 
 **Direct**: `await client.statusApi.getOpenApiSpec()`
 
-- **OnSuccess**: <code>[OpenapiJsonResponseGetOpenApiSpec](src/models/openapi-json-response-get-open-api-spec.ts)</code>
+- **OnSuccess**: <code>[OpenapiJsonResponse](src/models/openapi-json-response.ts)</code>
 - **OnError**: throws <code>[StatusApi.GetOpenApiSpecError](src/resources/status-api.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.statusApi.getOpenApiSpec().asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;OpenapiJsonResponseGetOpenApiSpec, StatusApi.GetOpenApiSpecError&gt;</code>, with `result.value` of type <code>[OpenapiJsonResponseGetOpenApiSpec](src/models/openapi-json-response-get-open-api-spec.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;OpenapiJsonResponse, StatusApi.GetOpenApiSpecError&gt;</code>, with `result.value` of type <code>[OpenapiJsonResponse](src/models/openapi-json-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -2092,7 +2092,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StatusResponse, StatusApi.GetStatusError&gt;</code>, with `result.value` of type <code>[StatusResponse](src/models/status-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[CosmicjsComError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[CosmicError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>

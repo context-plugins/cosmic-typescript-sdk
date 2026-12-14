@@ -1,8 +1,8 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { statusSchema, type Status } from "./status.js";
-import { publishAtObjectSchema, type PublishAtObject } from "./unions/publish-at-object.js";
-import { unpublishAtObjectSchema, type UnpublishAtObject } from "./unions/unpublish-at-object.js";
+import { publishAtSchema, type PublishAt } from "./unions/publish-at.js";
+import { unpublishAtSchema, type UnpublishAt } from "./unions/unpublish-at.js";
 
 /** A single piece of content. Which properties are present depends on `props`. */
 export type ObjectModel = {
@@ -53,9 +53,9 @@ export type ObjectModel = {
   modifiedBy?: string;
   publishedAt?: Date | null;
   /** UNIX millisecond timestamp for scheduled publishing. */
-  publishAt?: PublishAtObject;
+  publishAt?: PublishAt | null;
   /** UNIX millisecond timestamp for scheduled unpublishing. */
-  unpublishAt?: UnpublishAtObject;
+  unpublishAt?: UnpublishAt | null;
   /** User id. */
   assignedTo?: string | null;
   /** User id. */
@@ -82,8 +82,8 @@ export const objectModelSchema: Schema<ObjectModel> = s.object<ObjectModel>(
     modifiedAt: s.optional(s.dateTime()),
     modifiedBy: s.optional(s.string()),
     publishedAt: s.optionalNullable(s.dateTime()),
-    publishAt: s.optional(s.lazy(() => publishAtObjectSchema)),
-    unpublishAt: s.optional(s.lazy(() => unpublishAtObjectSchema)),
+    publishAt: s.optionalNullable(s.lazy(() => publishAtSchema)),
+    unpublishAt: s.optionalNullable(s.lazy(() => unpublishAtSchema)),
     assignedTo: s.optionalNullable(s.string()),
     assignedBy: s.optionalNullable(s.string()),
     assignedAt: s.optionalNullable(s.dateTime()),

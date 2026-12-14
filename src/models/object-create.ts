@@ -1,8 +1,14 @@
 import * as s from "../core/validation/index.js";
-import type { JsonValue, Schema } from "../core/validation/schema.js";
+import type { Schema } from "../core/validation/schema.js";
 import { statusSchema, type Status } from "./status.js";
-import { publishAtSchema, type PublishAt } from "./unions/publish-at.js";
-import { unpublishAtSchema, type UnpublishAt } from "./unions/unpublish-at.js";
+import {
+  publishAtObjectCreateSchema,
+  type PublishAtObjectCreate,
+} from "./unions/publish-at-object-create.js";
+import {
+  unpublishAtObjectCreateSchema,
+  type UnpublishAtObjectCreate,
+} from "./unions/unpublish-at-object-create.js";
 
 export type ObjectCreate = {
   title: string;
@@ -35,33 +41,28 @@ export type ObjectCreate = {
   thumbnail?: string;
   locale?: string;
   /** UNIX millisecond timestamp. */
-  publishAt?: PublishAt;
+  publishAt?: PublishAtObjectCreate;
   /** UNIX millisecond timestamp. */
-  unpublishAt?: UnpublishAt;
+  unpublishAt?: UnpublishAtObjectCreate;
   /** Fire the corresponding Object webhook. */
   triggerWebhook?: boolean;
-  /** Properties the service sent or accepts beyond those declared. */
-  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const objectCreateSchema: Schema<ObjectCreate> = s.object<ObjectCreate>(
-  {
-    title: s.string(),
-    type: s.string(),
-    slug: s.optional(s.string()),
-    status: s.optional(s.lazy(() => statusSchema)),
-    content: s.optional(s.string()),
-    metadata: s.optional(s.record(s.string(), s.unknown())),
-    thumbnail: s.optional(s.string()),
-    locale: s.optional(s.string()),
-    publishAt: s.optional(s.lazy(() => publishAtSchema)),
-    unpublishAt: s.optional(s.lazy(() => unpublishAtSchema)),
-    triggerWebhook: s.optional(s.boolean()),
-    _keysMap: {
-      publishAt: "publish_at",
-      unpublishAt: "unpublish_at",
-      triggerWebhook: "trigger_webhook",
-    },
+export const objectCreateSchema: Schema<ObjectCreate> = s.object<ObjectCreate>({
+  title: s.string(),
+  type: s.string(),
+  slug: s.optional(s.string()),
+  status: s.optional(s.lazy(() => statusSchema)),
+  content: s.optional(s.string()),
+  metadata: s.optional(s.record(s.string(), s.unknown())),
+  thumbnail: s.optional(s.string()),
+  locale: s.optional(s.string()),
+  publishAt: s.optional(s.lazy(() => publishAtObjectCreateSchema)),
+  unpublishAt: s.optional(s.lazy(() => unpublishAtObjectCreateSchema)),
+  triggerWebhook: s.optional(s.boolean()),
+  _keysMap: {
+    publishAt: "publish_at",
+    unpublishAt: "unpublish_at",
+    triggerWebhook: "trigger_webhook",
   },
-  { additionalProperties: s.json() },
-);
+});
